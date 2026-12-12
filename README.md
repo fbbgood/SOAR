@@ -76,9 +76,7 @@ For the fold-based datasets, substitute `GDSC1`, `GDSC2`, `PRISM`, `CCLE` or `CT
 | `metrics.py` | MSE, PCC and normalized AUC MAE |
 | `utils.py` | Configuration validation, splits and persistence |
 
-## Reproducibility boundaries
+## Acknowledgements and contact
 
-The checked-in configuration contains the supplied training settings; it does not establish that all historical manuscript experiments used these exact settings. In particular, several datasets use the explicitly labeled `research_baseline` profile. This release does not contain the historical training weights or their saved split manifests. New training runs should be reported using their generated configuration, split and checkpoint records.
-
-The publication preparation changes path portability and adds distribution/verification scripts; it does not change the neural network definitions or the supplied processed data. The missing shared GDSC mapping was obtained from the original ARCANet repository, with provenance recorded in the data manifest. Matching its identity to an unavailable historical training mapping is outside this release's validation scope.
+We thank the editors and reviewers for their time and careful consideration of our work. If you have any questions, encounter issues, or would like further information, please feel free to contact the authors or [open an issue](https://github.com/fbbgood/SOAR/issues) in this repository.
 
