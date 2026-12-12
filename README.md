@@ -8,6 +8,12 @@ Continuous drug-response modeling with **ABM + ACOT + ADSL**.
 
 This repository contains the model implementation, training entry point, configuration and a checksum manifest for six processed pharmacological datasets. Full training data are distributed as GitHub Release assets, outside Git history. No pretrained checkpoints are included.
 
+## Model overview
+
+![SOAR model architecture](assets/soar_architecture.jpg)
+
+**SOAR architecture.** (a) Overall drug, cell and dose modeling workflow. (b) Atom–cell slot optimal transport (ACOT). (c) Adaptive differential signature learning (ADSL) and training objectives.
+
 ## Installation
 
 Use Python 3.9 or newer. Install a compatible PyTorch/PyTorch Geometric combination for your CPU or CUDA environment, then:
