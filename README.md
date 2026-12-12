@@ -14,7 +14,7 @@ This repository contains the model implementation, training entry point, configu
 
 **SOAR architecture.** (a) Overall drug, cell and dose modeling workflow. (b) Atom–cell slot optimal transport (ACOT). (c) Adaptive differential signature learning (ADSL) and training objectives.
 
-## Installation
+## ⚙️Installation
 
 Use Python 3.9 or newer. Install a compatible PyTorch/PyTorch Geometric combination for your CPU or CUDA environment, then:
 
