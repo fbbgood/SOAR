@@ -1,0 +1,10 @@
+# Install a CUDA-compatible PyTorch build first for the Ubuntu server.
+# Tested locally with torch 2.7.1+cu118, PyG 2.6.1, Python 3.9.24.
+# Formal Ubuntu target should use a mutually compatible PyTorch/PyG pair.
+numpy>=1.23,<3
+pandas>=1.5,<3
+PyYAML>=6,<7
+tqdm>=4.64,<5
+rdkit>=2023.9
+torch>=2.3,<3
+torch-geometric>=2.6,<3

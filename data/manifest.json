@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "repository": "fbbgood/SOAR",
+  "release_tag": "v1.0.0",
+  "datasets": [
+    "GDSC1",
+    "GDSC2",
+    "PRISM",
+    "CCLE",
+    "NCI60",
+    "CTRP25Q2"
+  ],
+  "assets": [
+    {
+      "dataset": "GDSC1",
+      "asset": "SOAR_GDSC1_processed.tar.gz",
+      "bytes": 45577363,
+      "sha256": "637f2f24d65c9c8d1e3b71e9a4bb7ce6a8a01acd2b969c8b0e9db90b8086689f",
+      "files": [
+        {
+          "path": "data/GDSC1/drugs_processed.csv",
+          "bytes": 32014,
+          "sha256": "ea62608c2c2e04a527cd716358956270982147e693aaa65c955b864477bf4945"
+        },
+        {
+          "path": "data/GDSC1/features/expression.pt",
+          "bytes": 7974931,
+          "sha256": "9eda62ed7dfc3d975563ec43250c18476915bc4308a8119754f7d3671a99e2e3"
+        },
+        {
+          "path": "data/GDSC1/features/fingerprints.pt",
+          "bytes": 1687922,
+          "sha256": "e2687fb48bd4400049de5cbd8c0b80e52371e74db1980616586ecf7e90e55ad6"
+        },
+        {
+          "path": "data/GDSC1/features/graphs.pt",
+          "bytes": 3386888,
+          "sha256": "ab5f585dc33f60f84b944f09d044467dd8bec904c88aff1ea3e1aa0b8fa2565d"
+        },
+        {
+          "path": "data/GDSC1/inhibitions_processed.csv",
+          "bytes": 122509597,
+          "sha256": "e89f42bfbd260f4c0239a4abf237e49c7e0f1946a7401010d60beb8bf2481b25"
+        }
+      ]
+    },
+    {
+      "dataset": "GDSC2",
+      "asset": "SOAR_GDSC2_processed.tar.gz",
+      "bytes": 34514179,
+      "sha256": "97d2f75a243ec49d1618e44840242391bc4f7b72f1c0a9b98eeb3536ab9626a1",
+      "files": [
+        {
+          "path": "data/GDSC2/drugs_processed.csv",
+          "bytes": 32014,
+          "sha256": "ea62608c2c2e04a527cd716358956270982147e693aaa65c955b864477bf4945"
+        },
+        {
+          "path": "data/GDSC2/features/expression.pt",
+          "bytes": 7974931,
+          "sha256": "1109c4e9d8e1ca01483efb92c9ceb3931f35f1ddeaf12ac3df09c06ea327d3ef"
+        },
+        {
+          "path": "data/GDSC2/features/fingerprints.pt",
+          "bytes": 1297896,
+          "sha256": "86574931bc9998e2f632c321fe83790f51a3bd8a03e8dcdd5c65cdf220f4e384"
+        },
+        {
+          "path": "data/GDSC2/features/graphs.pt",
+          "bytes": 2645058,
+          "sha256": "43be1b4cd758decac32a0af8a6ab6e954bd79a35eeb0b71974d139ae028bb42f"
+        },
+        {
+          "path": "data/GDSC2/inhibitions_processed.csv",
+          "bytes": 106058598,
+          "sha256": "3331b60d7af3a34109615ea2ab513338b77ea96602b6dd0eafebca32192603a1"
+        }
+      ]
+    },
+    {
+      "dataset": "PRISM",
+      "asset": "SOAR_PRISM_processed.tar.gz",
+      "bytes": 84106340,
+      "sha256": "e984a863c2b35c67054ff37fa403862bf6cbfed3295095d0fd45aae91e467d2e",
+      "files": [
+        {
+          "path": "data/PRISM/drugs_processed.csv",
+          "bytes": 180882,
+          "sha256": "1a227abb18e6dfebc3338d44fda69c6f39516e866cd59d4741affe0208f41658"
+        },
+        {
+          "path": "data/PRISM/features/expression.pt",
+          "bytes": 4086931,
+          "sha256": "fc7c4557199ff1155ba6754b9a831df68c27605ef88de879515db5b906f976a9"
+        },
+        {
+          "path": "data/PRISM/features/fingerprints.pt",
+          "bytes": 5496565,
+          "sha256": "7d48cac0b3833ef5b05b1b939375c6209e87c7594e0ef616b95c9398e09efbbb"
+        },
+        {
+          "path": "data/PRISM/features/graphs.pt",
+          "bytes": 10107469,
+          "sha256": "8d50efdce158cec3f3447bc0e1f1cb7dac5a279f10d8e28a5909cee15865ebac"
+        },
+        {
+          "path": "data/PRISM/processed_data.csv",
+          "bytes": 316692957,
+          "sha256": "e39069cb25820cff952205cfbb90e4bec76ccac88357fe6d3b4e5831afdb1b6f"
+        }
+      ]
+    },
+    {
+      "dataset": "CCLE",
+      "asset": "SOAR_CCLE_processed.tar.gz",
+      "bytes": 6975504,
+      "sha256": "fdd81da061c488c1a666a07681843a4bae582b992761cc5649cb77789f76c17b",
+      "files": [
+        {
+          "path": "data/CCLE/features/expression.pt",
+          "bytes": 11061936,
+          "sha256": "d3410fec9b58668fdb0519f31e22d5e00c0223c844be5df74838e2710a71628e"
+        },
+        {
+          "path": "data/CCLE/features/fingerprints.pt",
+          "bytes": 195730,
+          "sha256": "548ef19ad5cf671a1aa57ad9b94c9baccb63c851704264e3fb6e0c63fef60185"
+        },
+        {
+          "path": "data/CCLE/features/graphs.pt",
+          "bytes": 444332,
+          "sha256": "cc20a604a795c5bdef8eb645eeb39cdbb6c997b5ddffffad0bb559e24637537c"
+        },
+        {
+          "path": "data/CCLE/features/paccmann_gene_list.txt",
+          "bytes": 13367,
+          "sha256": "bbef1e2c54d78761ce1cab0e9a86a285eb472cbee025d06566d4ee406a327a57"
+        },
+        {
+          "path": "data/CCLE/processed_data.csv",
+          "bytes": 9508587,
+          "sha256": "8308e107b00bb020c2972cb80bcef697a952be8d4408707ce15e1e504af882a5"
+        }
+      ]
+    },
+    {
+      "dataset": "NCI60",
+      "asset": "SOAR_NCI60_processed.tar.gz",
+      "bytes": 254044978,
+      "sha256": "3b53a5c40f777a720a2ce916108285f957c75232a6adb1abc11e131ed37beb0c",
+      "files": [
+        {
+          "path": "data/NCI60/features/expression.pt",
+          "bytes": 422931,
+          "sha256": "a2fdd169fc5a10ebdbd8a082fbd2e3f11dbe78e2c968c83a63439e34c7255835"
+        },
+        {
+          "path": "data/NCI60/features/fingerprints.pt",
+          "bytes": 407393802,
+          "sha256": "5017ecf42d794864b1c6684140931b9fb2a91da8cbe722ad01ae9aa4b0f99cc4"
+        },
+        {
+          "path": "data/NCI60/features/graphs.pt",
+          "bytes": 697148539,
+          "sha256": "74f5e92d340bff4f5e702cac7f910ff20ea717d61ca1d217aaa3642a1407e2a4"
+        },
+        {
+          "path": "data/NCI60/processed/drugs_processed.csv",
+          "bytes": 14198069,
+          "sha256": "d539de8c7683bb150a4d2f905f6e413c956a798feb54002aad236d63fc362856"
+        },
+        {
+          "path": "data/NCI60/processed/inhibition_processed.csv",
+          "bytes": 833990632,
+          "sha256": "12d6b7466402d6882b0ac02727997e2570f74721e9455bf17778897d048fbd09"
+        }
+      ]
+    },
+    {
+      "dataset": "CTRP25Q2",
+      "asset": "SOAR_CTRP25Q2_processed.tar.gz",
+      "bytes": 29948769,
+      "sha256": "37485336f6b7dff9fce4a2e208813f43a2c54fd590b7bb4faa0ccc7794f3b203",
+      "files": [
+        {
+          "path": "data/CTRP25Q2/drugs_processed.csv",
+          "bytes": 30442,
+          "sha256": "e2830bb1da2ea7dd7d00c6af884842c0cbaa972f921a9fba0fe533dab0471cd2"
+        },
+        {
+          "path": "data/CTRP25Q2/features/expression.pt",
+          "bytes": 6825356,
+          "sha256": "0822e50ebb3d01a49d818055ceedce8f85f2348c7ef27b47baa1576148490bf7"
+        },
+        {
+          "path": "data/CTRP25Q2/features/fingerprints.pt",
+          "bytes": 3604393,
+          "sha256": "b37264cc0c169aaf15fef0ca4065441247b57bc97248133bd4408ae43fe24b8e"
+        },
+        {
+          "path": "data/CTRP25Q2/features/graphs.pt",
+          "bytes": 7102244,
+          "sha256": "987b86eab68636318ea8098de81d48c218ccbce17aea69e2b412ab594e05b7ea"
+        },
+        {
+          "path": "data/CTRP25Q2/processed_data.csv",
+          "bytes": 135760914,
+          "sha256": "21f3f1f7d0e2f9a2c4a36f67b84968611ce8186c2cee8617e810c83c3e0532b2"
+        }
+      ]
+    },
+    {
+      "dataset": "shared",
+      "asset": "SOAR_shared_processed.tar.gz",
+      "bytes": 8103,
+      "sha256": "7c716d54b6d5e3e54b10d7c6f30a859f7b498b472debdf49a6c9ce2e7cf48192",
+      "files": [
+        {
+          "path": "data/_shared/gdscidtoname.csv",
+          "bytes": 14962,
+          "sha256": "e8699efd7fb05219d228af90c54b0af0178eae6091cf3bf15fff87f42f667cd1"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Six datasets are bundled; gCSI remains supported in code but is not included.",
+    "Unused duplicate expression CSV files are retained locally and excluded from release assets.",
+    "GDSC ID-to-name mapping retrieved from https://raw.githubusercontent.com/alonsocampana/ARCANet/main/data/gdscidtoname.csv; historical training mapping identity is not established."
+  ]
+}
