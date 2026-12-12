@@ -1,4 +1,4 @@
-# SOAR
+# 🔍SOAR
 
 Continuous drug-response modeling with **ABM + ACOT + ADSL**.
 
@@ -24,7 +24,7 @@ cd SOAR
 python -m pip install -r requirements.txt
 ```
 
-## Processed training data
+##⚙️ Processed training data
 
 SOAR supports exactly the six datasets supplied in `data/`: **GDSC1, GDSC2, PRISM, CCLE, NCI60 and CTRP25Q2**. The shared `data/_shared/` directory contains their required mapping files.
 
@@ -44,7 +44,7 @@ python scripts/check_data.py --dataset CCLE --forward
 
 The optional forward check is an integrity/smoke check, not an accuracy benchmark. Full native loading, especially NCI60, requires substantially more memory than checksum checking. Downloading and extracting the Release assets manually into the repository root is also supported. See [data/README.md](data/README.md) for inputs, scales and provenance.
 
-## Training
+## 🚀 Training
 
 Run commands from the repository root. Data and output roots in `configs/soar.yaml` are relative paths and can be changed without modifying the model.
 
@@ -76,7 +76,7 @@ For the fold-based datasets, substitute `GDSC1`, `GDSC2`, `PRISM`, `CCLE` or `CT
 | `metrics.py` | MSE, PCC and normalized AUC MAE |
 | `utils.py` | Configuration validation, splits and persistence |
 
-## Acknowledgements and contact
+## ❤️Acknowledgements and contact
 
 We thank the editors and reviewers for their time and careful consideration of our work. If you have any questions, encounter issues, or would like further information, please feel free to contact the authors or [open an issue](https://github.com/fbbgood/SOAR/issues) in this repository.
 
