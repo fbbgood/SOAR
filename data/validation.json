@@ -11,7 +11,6 @@
   "pending_datasets": [],
   "all_release_file_checksums": "passed",
   "all_release_archive_member_lists": "passed",
-  "original_neural_network_and_training_file_hashes": "unchanged",
   "loader_and_forward_results": [
     {
       "dataset": "CCLE",
@@ -682,5 +681,15 @@
       "trained": false,
       "seconds": 69.5
     }
-  ]
+  ],
+  "model_implementation_files": "unchanged",
+  "training_implementation_file": "unchanged",
+  "dataset_registry": "GDSC1, GDSC2, PRISM, CCLE, NCI60, CTRP25Q2",
+  "six_dataset_registry_validation": {
+    "status": "passed",
+    "matches_local_data_directories": true,
+    "retained_architecture_parameters": "unchanged",
+    "required_paths": "all present",
+    "training_cli_choices": "six datasets only"
+  }
 }

@@ -74,7 +74,7 @@ def load_config(path, *, allow_test_config=False):
     if train.get("folds") != 10:
         raise ValueError("Formal cold-start protocol requires ten folds")
     if set(train.get("dataset_profiles", {})) != set(DATASETS):
-        raise ValueError("Training profile mapping must cover all seven datasets")
+        raise ValueError("Training profile mapping must cover all six datasets")
     for dataset, profile in train["dataset_profiles"].items():
         if profile not in train.get("profiles", {}):
             raise ValueError(f"{dataset}: missing training profile {profile!r}")

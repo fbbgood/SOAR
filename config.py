@@ -1,9 +1,9 @@
-"""SOAR architecture configurations for the seven supported datasets."""
+"""SOAR architecture configurations for the six supported datasets."""
 
 from dataclasses import dataclass, replace
 
 
-DATASETS = ("GDSC1", "GDSC2", "PRISM", "CCLE", "gCSI", "NCI60", "CTRP25Q2")
+DATASETS = ("GDSC1", "GDSC2", "PRISM", "CCLE", "NCI60", "CTRP25Q2")
 
 
 @dataclass(frozen=True)
@@ -92,7 +92,6 @@ ARCHITECTURES = {
     "GDSC2": replace(_RESEARCH_BASELINE, provenance="GDSC2 research baseline, not a published optimum"),
     "PRISM": replace(_RESEARCH_BASELINE, provenance="PRISM research baseline, not a published optimum"),
     "CCLE": replace(_RESEARCH_BASELINE, provenance="CCLE research baseline, not a published optimum"),
-    "gCSI": replace(_RESEARCH_BASELINE, provenance="gCSI research baseline, not a published optimum"),
     "NCI60": _NCI60,
     "CTRP25Q2": replace(_RESEARCH_BASELINE, provenance="CTRP25Q2 research baseline, not a published optimum"),
 }

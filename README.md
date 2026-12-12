@@ -26,7 +26,7 @@ python -m pip install -r requirements.txt
 
 ## Processed training data
 
-The release provides **GDSC1, GDSC2, PRISM, CCLE, NCI60 and CTRP25Q2**. The code retains its original gCSI configuration, but gCSI data are not included in this release.
+SOAR supports exactly the six datasets supplied in `data/`: **GDSC1, GDSC2, PRISM, CCLE, NCI60 and CTRP25Q2**. The shared `data/_shared/` directory contains their required mapping files.
 
 ```bash
 # Download all six datasets and the shared GDSC mapping.
