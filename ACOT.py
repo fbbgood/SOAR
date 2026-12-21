@@ -1,7 +1,7 @@
-"""Atom–Cell Slot Optimal Transport Fusion (ACOT).
+"""Atom–cell slot optimal transport (ACOT).
 
-Cell-slot allocation, atom/slot projection, balanced Sinkhorn coupling,
-centered interactions and readout for the fixed SOAR model."""
+Compute a balanced Sinkhorn coupling and pool the centered atom–slot interactions.
+"""
 
 import math
 import torch

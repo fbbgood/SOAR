@@ -1,12 +1,7 @@
-"""SOAR: the fixed ABM -> ACOT -> ADSL model and its complete forward pass.
+"""SOAR combines ABM atom embeddings and cell expression through ACOT.
 
-Expression -> MLPEncoder -> cell embedding --+
-                                            +-> ACOT -> normalization -> ADSL -> head -> response
-Molecule -> GATRes -> ABM -> atom embeddings -+                             ^
-Dose --------------------------------------------------------------------+
-
-The head applies residual FC, optional LayerNorm and linear readout.
-Registered layer names match the previous ABM + transport SOAR checkpoints.
+ADSL conditions the drug–cell representation on query doses. A shared decoder
+predicts one response per concentration.
 """
 
 import torch

@@ -1,7 +1,8 @@
-"""Adaptive Differential Signature Learning (ADSL).
+"""Adaptive differential signature learning (ADSL).
 
-Latent Hill dose conditioning, masked
-MSE/KL and adjacent log-dose slope supervision, plus the training loss composition."""
+Condition latent signatures on dose and combine masked MSE, curve-wise KL
+divergence and adjacent log-dose slope supervision.
+"""
 
 import math
 import torch

@@ -1,4 +1,4 @@
-"""SOAR encoders: expression MLP, GAT/self-attention, Atom-Bond-Motif."""
+"""Encode cell expression and molecular graphs with atom, bond and motif context."""
 
 from collections import deque
 import torch
