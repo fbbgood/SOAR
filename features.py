@@ -1,4 +1,4 @@
-"""Molecular graph features and Morgan fingerprints for SOAR data preparation."""
+"""Build molecular graphs and Morgan fingerprints from drug SMILES."""
 
 import warnings
 import numpy as np

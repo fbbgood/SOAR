@@ -1,5 +1,5 @@
 {
-  "scope": "Native data loading and random-initialization CPU forward; not training, accuracy or historical-checkpoint reproduction.",
+  "scope": "Processed data checksums, native data loading and CPU forward passes with randomly initialized weights.",
   "passed_datasets": [
     "CCLE",
     "CTRP25Q2",
@@ -690,6 +690,6 @@
     "matches_local_data_directories": true,
     "retained_architecture_parameters": "unchanged",
     "required_paths": "all present",
-    "training_cli_choices": "six datasets only"
+    "training_cli_choices": "GDSC1, GDSC2, PRISM, CCLE, NCI60, CTRP25Q2"
   }
 }

@@ -1,4 +1,4 @@
-"""Check release data files; optionally run the native loader and a random-weight forward."""
+"""Verify dataset checksums and optionally run a CPU forward pass."""
 import argparse
 import hashlib
 import json
@@ -50,7 +50,7 @@ def forward(ds):
     with torch.inference_mode():
         prediction=model(batch)
     assert prediction.shape==batch.response.shape and torch.isfinite(prediction[batch.mask]).all()
-    print(json.dumps({'dataset':ds,'curves':len(bundle.records),'prediction_shape':list(prediction.shape),'finite':True,'weights':'random initialization; no performance evaluation'}),flush=True)
+    print(json.dumps({'dataset':ds,'curves':len(bundle.records),'prediction_shape':list(prediction.shape),'finite':True,'weights':'random initialization'}),flush=True)
 
 if __name__=='__main__':
     if len(sys.argv)==3 and sys.argv[1]=='--internal-forward':

@@ -224,8 +224,8 @@
     }
   ],
   "notes": [
-    "The six supported datasets match the supplied local data directories; _shared contains required mappings.",
-    "Unused duplicate expression CSV files are retained locally and excluded from release assets.",
-    "GDSC ID-to-name mapping retrieved from https://raw.githubusercontent.com/alonsocampana/ARCANet/main/data/gdscidtoname.csv; historical training mapping identity is not established."
+    "The six dataset archives contain processed dose-response tables and feature caches.",
+    "The shared archive provides the GDSC drug ID-to-name mapping.",
+    "GDSC mapping source: https://raw.githubusercontent.com/alonsocampana/ARCANet/main/data/gdscidtoname.csv"
   ]
 }

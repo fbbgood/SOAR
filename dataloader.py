@@ -1,4 +1,4 @@
-"""SOAR dataset validation, feature loading and variable-length curve batches. Paths: configs/soar.yaml."""
+"""Load drug and cell features and batch variable-length dose–response curves."""
 
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -60,7 +60,7 @@ def _relative_file(value, label):
 
 
 def configured_paths(cfg, dataset):
-    """Resolve only configured new directories; never probe another location."""
+    """Resolve dataset and shared paths from the training configuration."""
     if dataset not in DATASETS:
         raise ValueError(f"Unknown dataset: {dataset}")
     data = cfg["data"]
@@ -130,7 +130,7 @@ def _load_expression(path, fmt, gene_list_path=None):
 
 
 def _load_graph_cache(path):
-    """Load the prebuilt graph dictionary used by the legacy GNN path."""
+    """Load cached molecular graphs keyed by drug ID."""
     import torch
 
     raw = torch.load(path, map_location="cpu", weights_only=False)
@@ -221,7 +221,7 @@ def _prepare_response(frame, spec, paths):
 
 
 def _select_curves(frame, dataset, policy):
-    """Apply legacy process_dataset()'s modal curve-length selection."""
+    """Select curves matching the most common dose count."""
     if policy not in {"legacy_modal", "all"}:
         raise ValueError(f"Unsupported curve_selection policy: {policy}")
     counts = frame.groupby(["drug", "cell"], sort=False)["z"].size()
@@ -271,8 +271,7 @@ def _load_drugs(frame, spec, paths):
             drugs = drugs.dropna(subset=["smiles"])
         else:
             raise ValueError("Drug SMILES contain missing values")
-    # With prebuilt graphs, the legacy loader used the drug table only for
-    # membership. Its SMILES strings were not parsed again.
+    # For cached graphs the drug table supplies the set of eligible drug IDs.
     if not from_cache and (drugs.groupby("drug")["smiles"].nunique() > 1).any():
         raise ValueError("One drug ID maps to multiple SMILES")
     return dict(drugs.drop_duplicates("drug").itertuples(index=False, name=None))

@@ -1,6 +1,4 @@
-# Install a CUDA-compatible PyTorch build first for the Ubuntu server.
-# Tested locally with torch 2.7.1+cu118, PyG 2.6.1, Python 3.9.24.
-# Formal Ubuntu target should use a mutually compatible PyTorch/PyG pair.
+# SOAR training and evaluation dependencies. Choose a PyTorch build for your CUDA version.
 numpy>=1.23,<3
 pandas>=1.5,<3
 PyYAML>=6,<7

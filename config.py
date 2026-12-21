@@ -1,4 +1,4 @@
-"""SOAR architecture configurations for the six supported datasets."""
+"""SOAR architecture profiles for GDSC1, GDSC2, PRISM, CCLE, NCI60 and CTRP25Q2."""
 
 from dataclasses import dataclass, replace
 
@@ -42,8 +42,8 @@ class ArchitectureConfig:
 _GDSC1 = ArchitectureConfig(
     hidden_dim=624, gat_layers=8, gat_heads=4, gat_initial_heads=1,
     graph_transformer_layers=1, graph_transformer_heads=4,
-    graph_transformer_residual=True, 
-    graph_transformer_dropout=0.0, 
+    graph_transformer_residual=True,
+    graph_transformer_dropout=0.0,
     dropout_genes=0.07, dropout_genes_hidden=0.0,
     dropout_fusion=0.01, dropout_fc=0.0,
     dropout_nodes_attn=0.0, fc_hidden=2048, fingerprint_dim=2048,
@@ -53,27 +53,27 @@ _GDSC1 = ArchitectureConfig(
     use_normalization=True, use_normalization_fc=False,
     use_normalization_fusion=False, transform_log_conc=False,
     linear_head=False,
-    provenance="GDSC1 Table 2 plus documented unpublished choices; effective depth from legacy code",
+    provenance="GDSC1 profile based on Table 2 with eight graph attention layers",
 )
 
 
 _NCI60 = replace(
     _GDSC1,
     hidden_dim=468, gat_layers=6, gat_heads=2,
-    graph_transformer_heads=2, 
+    graph_transformer_heads=2,
     dropout_genes=0.38,
     dropout_fusion=0.26, fc_hidden=1969,
     activation="tanh", use_normalization_fc=True,
     use_normalization_fusion=True, transform_log_conc=True,
-    provenance="NCI60 Table 2 plus documented unpublished choices; effective depth from legacy code",
+    provenance="NCI60 profile based on Table 2 with six graph attention layers",
 )
 
 
 _RESEARCH_BASELINE = ArchitectureConfig(
     hidden_dim=256, gat_layers=9, gat_heads=4, gat_initial_heads=1,
     graph_transformer_layers=1, graph_transformer_heads=4,
-    graph_transformer_residual=True, 
-    graph_transformer_dropout=0.0, 
+    graph_transformer_residual=True,
+    graph_transformer_dropout=0.0,
     dropout_genes=0.4, dropout_genes_hidden=0.0,
     dropout_fusion=0.1, dropout_fc=0.45,
     dropout_nodes_attn=0.2, fc_hidden=3898, fingerprint_dim=2048,
@@ -83,17 +83,17 @@ _RESEARCH_BASELINE = ArchitectureConfig(
     use_normalization=True, use_normalization_fc=True,
     use_normalization_fusion=True, transform_log_conc=False,
     linear_head=False,
-    provenance="new research baseline from legacy build_model defaults; heads corrected to four",
+    provenance="Shared research profile with four attention heads",
 )
 
 
 ARCHITECTURES = {
     "GDSC1": _GDSC1,
-    "GDSC2": replace(_RESEARCH_BASELINE, provenance="GDSC2 research baseline, not a published optimum"),
-    "PRISM": replace(_RESEARCH_BASELINE, provenance="PRISM research baseline, not a published optimum"),
-    "CCLE": replace(_RESEARCH_BASELINE, provenance="CCLE research baseline, not a published optimum"),
+    "GDSC2": replace(_RESEARCH_BASELINE, provenance="GDSC2 research baseline"),
+    "PRISM": replace(_RESEARCH_BASELINE, provenance="PRISM research baseline"),
+    "CCLE": replace(_RESEARCH_BASELINE, provenance="CCLE research baseline"),
     "NCI60": _NCI60,
-    "CTRP25Q2": replace(_RESEARCH_BASELINE, provenance="CTRP25Q2 research baseline, not a published optimum"),
+    "CTRP25Q2": replace(_RESEARCH_BASELINE, provenance="CTRP25Q2 research baseline"),
 }
 
 

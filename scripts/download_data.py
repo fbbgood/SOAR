@@ -1,4 +1,4 @@
-"""Download and verify the processed data attached to the SOAR GitHub release."""
+"""Download processed SOAR datasets and verify archive and file checksums."""
 import argparse
 import hashlib
 import json

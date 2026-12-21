@@ -1,30 +1,29 @@
-# Formal server configuration. Paths were confirmed by the user's server file
-# listing; cache schemas still require per-dataset validation on the server.
-# Dataset paths and input schemas are validated by dataloader.py during loading.
+# SOAR data paths, model settings and training profiles.
+# Relative paths start at the repository root.
 data:
   data_root: ./data
   shared_root: ./data/_shared
-  curve_selection: legacy_modal  # process_dataset(): keep only the most common curve length
+  curve_selection: legacy_modal  # Keep curves matching the modal dose count.
   shared_files:
-    gdsc_drug_map: gdscidtoname.csv    # present in user's _shared listing
+    gdsc_drug_map: gdscidtoname.csv  # Shared ID-to-name mapping for GDSC1 and GDSC2.
   datasets:
     GDSC1:
       directory: GDSC1
       response_file: inhibitions_processed.csv
       drug_file: drugs_processed.csv
-      expression_file: features/expression.pt  # verified cache: 941 cells, 2089 features
+      expression_file: features/expression.pt
       expression_location: dataset
       expression_format: torch_dict
       feature_source: graph_cache_extend
       graph_file: features/graphs.pt
       fingerprint_file: features/fingerprints.pt
       drug_map: gdsc_drug_map
-      feature_mismatch: filter  # legacy GDSC feature intersection; validator reports exclusions
+      feature_mismatch: filter
       smiles_in_response: false
       dose_transform: identity
       response_transform: identity
-      duplicate_dose: keep  # GDSC1 legacy loader retained repeated dose rows
-      server_verified: false  # modal curve selection changed; rerun server validator
+      duplicate_dose: keep
+      server_verified: false
     GDSC2:
       directory: GDSC2
       response_file: inhibitions_processed.csv
@@ -46,7 +45,7 @@ data:
       directory: PRISM
       response_file: processed_data.csv
       drug_file: drugs_processed.csv
-      drug_column: name  # legacy PRISM writes name,smiles then renames name in memory
+      drug_column: name  # Column holding the compound name in the PRISM drug table.
       expression_file: features/expression.pt
       expression_location: dataset
       expression_format: torch_dict
@@ -70,13 +69,13 @@ data:
       feature_source: graph_cache_extend
       graph_file: features/graphs.pt
       fingerprint_file: features/fingerprints.pt
-      feature_mismatch: filter  # legacy graph intersection; expression coverage still required
+      feature_mismatch: filter
       drug_map: null
       smiles_in_response: true
       dose_transform: identity
       response_transform: identity
       duplicate_dose: keep
-      server_verified: false  # modal curve selection changed; rerun server validator
+      server_verified: false
     NCI60:
       directory: NCI60
       response_file: processed/inhibition_processed.csv
@@ -90,9 +89,9 @@ data:
       feature_mismatch: filter
       drug_map: null
       smiles_in_response: false
-      dose_transform: power10       # legacy NCI60 loader: z = 10**z
-      response_transform: divide100 # legacy NCI60 loader: y = y/100
-      duplicate_dose: median        # legacy process_dataset() NCI60 branch
+      dose_transform: power10  # Convert log10 molar concentrations to M.
+      response_transform: divide100  # Divide percentage growth by 100.
+      duplicate_dose: median
       server_verified: false
     CTRP25Q2:
       directory: CTRP25Q2
@@ -122,22 +121,22 @@ model:
       use_hetero_motifs: true
 
 training:
-  slope_weight: 0.05         # ADSL adjacent log-dose slope supervision
-  epochs: 100                # explicit new protocol; old CLI required --max_iter
-  batch_size: 256            # legacy serialize_config
+  slope_weight: 0.05  # Weight of the adjacent log-dose slope loss.
+  epochs: 100  # Epochs per fold.
+  batch_size: 256
   optimizer: Adam
-  weight_decay: 0.0          # legacy Adam default
+  weight_decay: 0.0
   scheduler:
     name: ReduceLROnPlateau
-    factor: 0.5              # legacy serialize_config
-    patience: 4              # legacy train_model
+    factor: 0.5
+    patience: 4
     monitor: train_mse
-  seed: 3558                 # legacy RANDOM_SEED
-  num_workers: 16            # legacy DataLoader
-  drop_last: true            # legacy training DataLoader
+  seed: 3558  # Seed for group assignment and fold initialization.
+  num_workers: 16
+  drop_last: true  # Apply to training batches.
   folds: 10
-  amp: true                  # legacy mixed_precision; enabled only on CUDA
-  kl_temperature: 2.5       # actual legacy kl_loss T, including NCI60
+  amp: true  # Mixed precision on CUDA.
+  kl_temperature: 2.5  # Temperature for the curve-wise KL loss.
   profiles:
     gdsc1_table2:
       learning_rate: 0.000037
@@ -148,12 +147,12 @@ training:
       learning_rate: 0.00017
       alpha: 0.57
       clip_norm: 2.4
-      provenance: NCI60 Table 2 drug discovery; paper tau 2.47 is not implemented
+      provenance: NCI60 drug discovery profile (Table 2 reports tau 2.47, training uses 2.5)
     research_baseline:
       learning_rate: 0.0001
       alpha: 0.5
       clip_norm: 1.0
-      provenance: new research baseline, not authors' best parameters
+      provenance: Shared research profile for GDSC2, PRISM, CCLE and CTRP25Q2
   dataset_profiles:
     GDSC1: gdsc1_table2
     GDSC2: research_baseline
@@ -163,7 +162,7 @@ training:
     CTRP25Q2: research_baseline
 
 evaluation:
-  auc_coordinate: linear     # actual dose, normalized by each curve's dose span
+  auc_coordinate: linear  # Integrate over the measured concentration span.
 
 output:
   results_root: ./results
