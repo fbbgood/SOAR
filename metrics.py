@@ -1,4 +1,4 @@
-"""SOAR dose-response evaluation: pooled MSE/PCC and normalized curve AUC_MAE."""
+"""Compute pooled MSE and PCC and the mean absolute error in normalized curve area."""
 
 import math
 import numpy as np

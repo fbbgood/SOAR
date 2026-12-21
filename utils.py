@@ -14,13 +14,15 @@ import yaml
 from config import DATASETS
 
 
-FORMAL_DATA_ROOT = Path("/home/fbm/DrugRes/data")
+FORMAL_DATA_ROOT = Path("data")
+FORMAL_SHARED_ROOT = FORMAL_DATA_ROOT / "_shared"
 
 
-FORMAL_SHARED_ROOT = Path("/home/fbm/DrugRes/data/_shared")
-
-
-SETTINGS = {"drug_unseen": "drug_discovery", "cell_unseen": "precision_oncology"}
+SETTINGS = {
+    "drug_unseen": "drug_discovery",
+    "cell_unseen": "precision_oncology",
+    "scaffold_unseen": "scaffold_generalization",
+}
 
 
 def load_config(path, *, allow_test_config=False):
@@ -128,12 +130,15 @@ def seed_everything(seed):
 
 
 def make_folds(records, setting, folds=10, seed=3558):
-    """Reproduce legacy group shuffling without using global NumPy RNG state."""
-    if setting not in SETTINGS:
-        raise ValueError(f"Unknown setting {setting!r}; choose from {tuple(SETTINGS)}")
+    """Shuffle drug or cell IDs with a local random generator."""
+    # A scaffold split also needs molecular structures and a validation partition.
+    keys = {"drug_unseen": "drug_id", "cell_unseen": "cell_id"}
+    if setting not in keys:
+        raise ValueError(f"Record-only folds require one of {tuple(keys)}. "
+                         "Use scaffold_unseen.split.prepare_folds for scaffold CV.")
     if folds != 10:
         raise ValueError("Only ten-fold cold-start splitting is supported")
-    attr = "drug_id" if setting == "drug_unseen" else "cell_id"
+    attr = keys[setting]
     ids = np.asarray(list(dict.fromkeys(getattr(r, attr) for r in records)), dtype=object)
     if len(ids) < folds:
         raise ValueError(f"{setting} needs at least {folds} distinct {attr} values; found {len(ids)}")

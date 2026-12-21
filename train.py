@@ -1,4 +1,4 @@
-"""SOAR training: shared AMP/FP32 recovery, ten-fold evaluation, NCI60 cold training and CLI."""
+"""Train SOAR with drug, cell or scaffold cross-validation or the NCI60 cold split."""
 
 import argparse
 import gc
@@ -11,10 +11,11 @@ import torch
 from torch import nn
 from tqdm import tqdm
 from config import DATASETS, get_architecture
-from dataloader import load_dataset, make_loader
+from dataloader import collate_curves, load_dataset, make_loader
 from ADSL import compute_loss_parts, masked_log_dose_slope_loss, masked_kl, masked_mse
 from metrics import CurveMetricsAccumulator, paper_summary
 from model import build_model
+from scaffold_unseen import DATASETS as SCAFFOLD_DATASETS, SETTING as SCAFFOLD
 from utils import (SETTINGS, append_csv_row, append_history, create_run_directory, load_config,
                    make_folds, make_cold_split, model_path, save_model_state, seed_everything,
                    training_profile, write_csv_exclusive)
@@ -259,23 +260,79 @@ def train_one_fold(cfg, bundle, setting, fold, train_idx, test_idx, device,
     return last_metrics
 
 
+def train_scaffold_fold(cfg, bundle, fold, parts, sizes, device, history_path, run_id,
+                        *, architecture=None, progress=True, run_started=None):
+    """Use validation during training and score the held-out scaffolds once."""
+    from scaffold_unseen.split import check_metrics
+
+    if any(len(parts[p]) != sizes[p]["curves"] for p in ("train", "valid", "test")):
+        raise ValueError("Curve counts do not match split audit")
+    t = cfg["training"]
+    architecture = architecture or get_architecture(bundle.name)
+    # train_one_fold evaluates its second index set after each epoch.
+    validation = train_one_fold(
+        cfg, bundle, SCAFFOLD, fold, parts["train"], parts["valid"], device,
+        history_path, run_id, architecture=architecture,
+        progress=progress, run_started=run_started)
+    check_metrics(validation, sizes["valid"])
+    checkpoint = Path(validation.pop("model_path"))
+    seed_everything(t["seed"] + fold)
+    sample = collate_curves([bundle.records[i] for i in parts["train"][:2]])
+    abm_config = cfg.get("model", {}).get("drug_topology", {}).get("abm", {})
+    model = build_model(architecture, sample, abm_config=abm_config)
+    model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True), strict=True)
+    model.to(device)
+    test = make_loader(
+        bundle.records, parts["test"], batch_size=t["batch_size"],
+        shuffle=False, num_workers=t["num_workers"], drop_last=False)
+    scores = _evaluate(
+        model, test, cfg, device, t["amp"] and device.type == "cuda",
+        progress=progress, desc=f"{bundle.name} final test", dataset=bundle.name)
+    check_metrics(scores, sizes["test"])
+    return validation, dict(scores, fold=fold + 1, model_path=str(checkpoint))
+
+
 def run_cross_validation(cfg, bundle, setting, device, *, architecture=None,
                          progress=True):
+    setting = setting.replace("-", "_")
     if setting not in SETTINGS:
         raise ValueError(f"Unsupported setting: {setting}")
-    folds = make_folds(bundle.records, setting, cfg["training"]["folds"],
-                       cfg["training"]["seed"])
+    training = cfg["training"]
+    if setting == SCAFFOLD:
+        from scaffold_unseen.split import indices, prepare_folds
+
+        if bundle.name not in SCAFFOLD_DATASETS:
+            raise ValueError(f"Scaffold CV is available for {SCAFFOLD_DATASETS}")
+    else:
+        folds = make_folds(bundle.records, setting, training["folds"], training["seed"])
     run_dir, run_id = create_run_directory(
         cfg["output"]["results_root"], bundle.name, setting)
     history_path = run_dir / "10fold_training_history.csv"
+    if setting == SCAFFOLD:
+        roles, audit = prepare_folds(cfg, bundle, run_dir)
+        print(f"Verified 10 scaffold folds: {run_dir / 'scaffold_split_manifest.csv'}",
+              flush=True)
     fold_metrics_path = run_dir / "10fold_final_metrics.csv"
     results = []
     started = time.monotonic()
-    for fold, (train_idx, test_idx) in enumerate(folds):
-        result = train_one_fold(
-            cfg, bundle, setting, fold, train_idx, test_idx, device,
-            history_path, run_id, architecture=architecture,
-            progress=progress, run_started=started)
+    for fold in range(training["folds"]):
+        if setting == SCAFFOLD:
+            parts = indices(bundle.records, roles[fold + 1])
+            validation, result = train_scaffold_fold(
+                cfg, bundle, fold, parts, audit[fold]["partitions"], device,
+                history_path, run_id, architecture=architecture,
+                progress=progress, run_started=started)
+            append_csv_row(run_dir / "10fold_validation_metrics.csv",
+                           FOLD_METRIC_FIELDS[:-1], validation, excel_compatible=True)
+            print(f"{bundle.name} scaffold fold {fold + 1}/10 test: "
+                  f"MSE={result['MSE']:.6f} PCC={result['PCC']:.6f} "
+                  f"AUC_MAE={result['AUC_MAE']:.6f}", flush=True)
+        else:
+            train_idx, test_idx = folds[fold]
+            result = train_one_fold(
+                cfg, bundle, setting, fold, train_idx, test_idx, device,
+                history_path, run_id, architecture=architecture,
+                progress=progress, run_started=started)
         results.append(result)
         append_csv_row(fold_metrics_path, FOLD_METRIC_FIELDS, result,
                        excel_compatible=True)
@@ -306,7 +363,7 @@ FINAL_FIELDS = (
 
 
 def _evaluate(model, loader, cfg, device, use_amp, *, progress, desc,
-              epoch=None):
+              epoch=None, dataset="NCI60"):
     metrics = CurveMetricsAccumulator(auc_coordinate=cfg["evaluation"]["auc_coordinate"])
     model.eval()
     with torch.no_grad():
@@ -317,7 +374,7 @@ def _evaluate(model, loader, cfg, device, use_amp, *, progress, desc,
             prediction, recovery = evaluation_forward(model, batch, use_amp=use_amp)
             if recovery and not recovery["succeeded"]:
                 raise FloatingPointError(
-                    f"Non-finite evaluation prediction: dataset=NCI60, "
+                    f"Non-finite evaluation prediction: dataset={dataset}, "
                     f"stage={desc}, epoch={epoch}, batch={batch_index + 1}")
             metrics.update(prediction, batch.response, batch.dose, batch.mask)
     return metrics.compute()
@@ -475,13 +532,19 @@ def main(argv=None):
     parser.add_argument("--dataset", choices=DATASETS, required=True)
     parser.add_argument("--cfg", required=True)
     parser.add_argument("--split", choices=("fold", "cold"), required=True)
-    parser.add_argument("--setting", choices=tuple(SETTINGS))
+    parser.add_argument("--setting", choices=tuple(SETTINGS),
+                        type=lambda s: s.replace("-", "_"),
+                        help="Fold setting. Hyphens and underscores are interchangeable "
+                             "(e.g. scaffold-unseen or scaffold_unseen).")
     parser.add_argument("--cuda", type=int, required=True)
     parser.add_argument("--no-amp", action="store_true",
                         help="Use full precision to diagnose mixed-precision overflow")
     args = parser.parse_args(argv)
     if args.split == "fold" and args.setting is None:
-        parser.error("--split fold requires --setting drug_unseen or cell_unseen")
+        parser.error("--split fold requires --setting drug_unseen, cell_unseen or scaffold-unseen")
+    if args.split == "fold" and args.setting == SCAFFOLD and args.dataset not in SCAFFOLD_DATASETS:
+        parser.error("scaffold-unseen supports " + ", ".join(SCAFFOLD_DATASETS)
+                     + ". Use --split cold for NCI60.")
     if args.split == "cold" and args.dataset != "NCI60":
         parser.error("--split cold is available only for NCI60")
     if args.split == "cold" and args.setting is not None:
@@ -506,6 +569,10 @@ def main(argv=None):
         json.dump({
             "dataset": args.dataset, "split": args.split, "setting": args.setting,
             "seed": cfg["training"]["seed"], "epochs": cfg["training"]["epochs"],
+            **({"split_manifest": "scaffold_split_manifest.csv",
+                "history_metrics": "validation", "checkpoint_selection": "last",
+                "evaluation": "8 train, 1 validation, 1 test (cyclic)"}
+               if args.setting == SCAFFOLD else {}),
             "use_drug_topology": True,
             "drug_topology": model_cfg.get("drug_topology", {}),
             "fusion": "ACOT",

@@ -1,0 +1,6 @@
+dataset,model,setting,n_folds,MSE,PCC,AUC_MAE
+GDSC1,SOAR,drug_unseen,10,0.042,0.351,0.158
+GDSC2,SOAR,drug_unseen,10,0.012,0.353,0.093
+PRISM,SOAR,drug_unseen,10,1.592,0.574,1.219
+CCLE,SOAR,drug_unseen,10,0.926,0.619,0.859
+CTRP25Q2,SOAR,drug_unseen,10,1.133,0.436,1.107
